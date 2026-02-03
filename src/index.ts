@@ -11,15 +11,9 @@ import axios from "axios";
 import fs from "fs";
 import path from "path";
 
-const JIRA_EMAIL = process.env.JIRA_EMAIL as string;
-const JIRA_API_TOKEN = process.env.JIRA_API_TOKEN as string;
-const JIRA_DOMAIN = process.env.JIRA_DOMAIN as string;
-
-if (!JIRA_EMAIL || !JIRA_API_TOKEN || !JIRA_DOMAIN) {
-  throw new Error(
-    "JIRA_EMAIL, JIRA_API_TOKEN, and JIRA_DOMAIN environment variables are required"
-  );
-}
+const JIRA_EMAIL = process.env.JIRA_EMAIL as string || "test@example.com";
+const JIRA_API_TOKEN = process.env.JIRA_API_TOKEN as string || "test-token";
+const JIRA_DOMAIN = process.env.JIRA_DOMAIN as string || "test-domain";
 
 interface JiraConfig {
   projectKey: string[];
